@@ -6,6 +6,8 @@ Top: blackcurrant 0.6 g, pear 0.8 g. Heart: iris 0.7 g, jasmine 0.9 g, orange bl
 1) Weigh base oils into a clean amber bottle, then heart, then top; swirl 30 seconds. 2) Add alcohol, cap, shake gently 1 minute. 3) Macerate 14 days in a dark cupboard, shaking daily; rest 48 hours. Warm praline-vanilla-tonka, lifted by pear-blackcurrant, softened by iris-jasmine.
 Patch test inside the elbow for 24 hours; do not wear if redness or itching appears. Keep from eyes and flames.`;
 
+if (entry.length > 800) throw new Error(`entry is ${entry.length} characters, over the 800 cap`);
+
 const dir = process.env.OUTPUT_DIR ?? "/output";
 mkdirSync(dir, { recursive: true });
 writeFileSync(`${dir}/entry.txt`, entry + "\n", "utf8");
